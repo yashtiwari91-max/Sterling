@@ -1,0 +1,28 @@
+// PostgreSQL schema, used for production deployment (e.g. with Neon).
+// Local development uses schema.prisma (SQLite). The deploy commands point
+// Prisma at this file with the --schema flag, so the two never conflict.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  doc          FinanceDoc?
+}
+
+model FinanceDoc {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  json      String
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,40 @@
+// Sterling database schema.
+//
+// Default provider is SQLite (zero-config, great for local + offline desktop).
+// To use PostgreSQL in production (Supabase / Render / Railway), change the
+// provider below to "postgresql" and set DATABASE_URL to your connection
+// string, then run:  npm run db:deploy -w server
+//
+//   datasource db {
+//     provider = "postgresql"
+//     url      = env("DATABASE_URL")
+//   }
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  doc          FinanceDoc?
+}
+
+// The full finance document is stored as serialized JSON (a TEXT column).
+// This keeps the model portable across SQLite and PostgreSQL and mirrors the
+// client's single-document data shape exactly, so the same code powers the
+// offline (localStorage) and online (synced) experiences.
+model FinanceDoc {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  json      String
+  updatedAt DateTime @updatedAt
+}

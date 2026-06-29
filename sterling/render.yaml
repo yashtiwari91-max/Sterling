@@ -1,0 +1,18 @@
+# Render Blueprint — lets Render set up Sterling automatically.
+# In Render: New → Blueprint → pick this repo. You only supply DATABASE_URL
+# (your Neon connection string); the login secret is generated for you.
+
+services:
+  - type: web
+    name: sterling
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build -w web && npx prisma db push --schema server/prisma/schema.postgres.prisma
+    startCommand: npm run start -w server
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: "20"

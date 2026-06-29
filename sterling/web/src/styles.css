@@ -1,0 +1,23 @@
+/* Global reset + host styling. The app's full design system is injected by
+   App.tsx (a <style> block driven by theme CSS variables); this file holds
+   only the page shell and the small auth/account additions. */
+
+html, body, #root { height: 100%; margin: 0; }
+body { background: #0B1015; }
+* { -webkit-tap-highlight-color: transparent; }
+
+.sc-acct-label { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 600px) { .sc-acct-label { display: none; } }
+
+.sc-acct-row { display: flex; align-items: center; gap: 12px; }
+.sc-acct-avatar {
+  width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center;
+  background: var(--accentSoft); color: var(--accent); font-weight: 700; font-size: 16px;
+}
+.sc-auth-err {
+  margin-top: 12px; font-size: 12.5px; color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-radius: 9px; padding: 9px 11px;
+}
+.sc-auth-toggle { margin-top: 14px; text-align: center; font-size: 12.5px; color: var(--muted); }
+.sc-auth-toggle button { border: none; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
